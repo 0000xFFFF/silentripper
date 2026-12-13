@@ -20,7 +20,7 @@ cargo build --release        # binary: target/release/silentripper
 
 ## Usage
 ```sh
-silentripper video.mp4                       # -> video_ripped.mp4
+silentripper video.mp4                       # -> "video (cut).mp4"
 silentripper video.mp4 -c                    # stream copy, near-instant, cuts on keyframes
 silentripper video.mp4 --gpu                 # auto-detect GPU
 silentripper video.mp4 --gpu-nvidia          # NVENC

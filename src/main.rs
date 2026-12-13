@@ -48,7 +48,7 @@ struct Args {
     #[arg(required_unless_present_any = ["list_encoders", "list_opts"])]
     filename: Option<PathBuf>,
 
-    /// Output file (default: <input>_ripped.<ext>)
+    /// Output file (default: "<input> (cut).<ext>")
     #[arg(short, long)]
     output: Option<PathBuf>,
 
@@ -221,7 +221,7 @@ fn run() -> Result<()> {
     let output = a.output.clone().unwrap_or_else(|| {
         let stem = input.file_stem().unwrap_or_default().to_string_lossy();
         let ext = input.extension().map(|e| e.to_string_lossy().to_string()).unwrap_or_else(|| "mp4".into());
-        input.with_file_name(format!("{stem}_ripped.{ext}"))
+        input.with_file_name(format!("{stem} (cut).{ext}"))
     });
 
     let mode = if a.gpu_nvidia {
