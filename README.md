@@ -18,6 +18,11 @@ sudo apt install clang libavcodec-dev libavformat-dev \
 cargo build --release        # binary: target/release/silentripper
 ```
 
+## Install
+```sh
+./install.sh
+```
+
 ## Usage
 ```sh
 silentripper video.mp4                       # -> "video (cut).mp4"
